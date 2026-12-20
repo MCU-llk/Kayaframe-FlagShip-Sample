@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kayaframe Showroom | Try a website style live</title>
 <meta name="description" content="Explore six website styles live, mix colours, fonts and shapes, then send your favourite look to Kayaframe on WhatsApp.">
+<meta name="theme-color" content="#403329">
+<meta property="og:type" content="website"><meta property="og:title" content="Kayaframe Showroom | Try a website style live"><meta property="og:description" content="Explore six website styles live, mix colours, fonts and shapes, then send your favourite look to Kayaframe on WhatsApp."><meta property="og:image" content="https://kayaframe-flagship-sample.pages.dev/photos/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23403329'/%3E%3Cpath d='M9 25V15a7 7 0 0 1 14 0v10' fill='none' stroke='%23F1E9DC' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="photos/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{ink:'var(--ink)',paper:'var(--paper)',mute:'var(--mute)',soft:'var(--soft)',deep:'var(--deep)',sub:'var(--sub)'},fontFamily:{d:['var(--fh)'],b:['var(--fb)']},borderRadius:{k:'var(--r)'}}}}</script>
 <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.14.1/dist/cdn.min.js"></script>
@@ -38,13 +42,13 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 .on-d .btn-o{color:var(--paper);border-color:var(--paper)}.on-d .btn-o:hover{background:#ffffff1f}
 .slot{position:relative;overflow:hidden;border-radius:var(--r);background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--mute) 55%,var(--soft)))}
 .slot:after{content:attr(data-l);position:absolute;left:.75rem;bottom:.6rem;font-size:.7rem;color:var(--ink);opacity:.75}
-.hero{display:grid;gap:2rem;padding:3rem 0}
+.hero{display:grid;gap:1.25rem;padding:2rem 0 2.5rem}
 [data-hero=center] .hero-t{text-align:center;margin:auto;max-width:46rem}
 [data-hero=center] .cta{justify-content:center}
 [data-hero=center] .slot-h{aspect-ratio:16/7}
 [data-hero=split] .slot-h{aspect-ratio:4/3}
 @media(min-width:768px){[data-hero=split] .hero{grid-template-columns:1.1fr .9fr;align-items:center}[data-hero=split] .slot-h{aspect-ratio:4/5}}
-[data-hero=type] .slot-h{display:none}
+[data-hero=type] .slot-h{display:none}[data-hero=type] .hero{padding:1.5rem 0 1.75rem}
 .hero-h{font-size:calc(var(--hs,1)*clamp(2.4rem,7vw,4.6rem));line-height:1.05;letter-spacing:-.01em}
 [data-hero=type] .hero-h{font-size:calc(var(--hs,1)*clamp(3rem,12vw,8.5rem));line-height:.95;letter-spacing:-.03em}
 .mq{display:flex;width:max-content;animation:mq 28s linear infinite}
@@ -55,10 +59,29 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 .chip{padding:.45rem .7rem;border:1px solid var(--soft);border-radius:var(--r);font-size:.8rem;cursor:pointer;background:transparent;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 [x-cloak]{display:none!important}
+.js [data-r]{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),background-color .35s,color .35s,border-color .35s;transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+.px{background-position:50% var(--py,50%)!important}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
+@view-transition{navigation:auto}
+header{view-transition-name:hdr}.vt-s{view-transition-name:studio}
+::view-transition-old(root){animation:vo .2s ease both}
+::view-transition-new(root){animation:vi .3s ease both}
+@keyframes vo{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vi{from{opacity:0;transform:translateY(14px)}}
+.nvt main{animation:vi .35s ease-out both}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.nvt main{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+header.sc{box-shadow:0 10px 28px -20px rgba(0,0,0,.45)}
 </style>
+<script>try{var s=JSON.parse(localStorage.getItem("kf-look"));if(s&&s.palette&&s.font){var d=document.documentElement;d.dataset.palette=s.palette;d.dataset.font=s.font;d.style.setProperty("--r",(+s.r||0)+"px")}}catch(e){}</script>
+<script>if(!("CSSViewTransitionRule" in window))document.documentElement.classList.add("nvt")</script>
 </head>
 <body x-data="studio()" x-init="init()" :class="{'overflow-hidden':quote}" class="font-b antialiased">
-
+<!-- ===== SHOWCASE NOTICE (shown on every page; do not remove) ===== -->
+<div class="bg-soft text-ink text-center px-4 py-4 border-b-4 border-ink" role="note">
+  <p class="fd text-2xl sm:text-4xl font-semibold leading-tight tracking-wide">THIS IS NOT A REAL BUSINESS</p>
+  <p class="text-sm sm:text-base mt-1"><span x-text="c.name"></span> is a made-up example. This page is for showcase purposes only, built by Kayaframe.</p>
+</div>
 <!-- ===== 1. ANNOUNCEMENT BAR (edit service area / availability) ===== -->
 <div class="bg-deep text-paper text-xs py-2 px-4 text-center">
   Serving Pretoria and all of Gauteng. Booking open this week. Kayaframe flagship demo.
@@ -69,16 +92,16 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 <header class="sticky top-0 z-30 bg-paper border-b border-soft">
   <div class="max-w-6xl mx-auto px-4 h-16 grid grid-cols-[1fr_auto_1fr] items-center">
     <nav class="hidden md:flex gap-6 text-sm" aria-label="Main">
-      <a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#work">Work</a>
+      <a href="services.html">Services</a><a href="about.html">About</a><a href="index.html#work">Work</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a>
     </nav>
     <button class="md:hidden w-10 h-10 -ml-2" @click="menu=!menu" :aria-expanded="menu" aria-label="Menu">
       <svg class="mx-auto" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h16M3 15h16"/></svg>
     </button>
-    <a href="#top" class="fd text-center tracking-[.3em] text-base sm:text-lg font-medium" x-text="c.name"></a>
+    <a href="index.html" class="fd text-center tracking-[.3em] text-base sm:text-lg font-medium" x-text="c.name"></a>
     <div class="flex justify-end"><button class="btn btn-p !py-2 !px-3 sm:!px-4 !text-xs sm:!text-sm" @click="openQuote('')">Book consultation</button></div>
   </div>
   <nav x-show="menu" x-cloak class="md:hidden border-t border-soft px-4 py-3 grid gap-3 text-sm" @click="menu=false">
-    <a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#work">Work</a>
+    <a href="services.html">Services</a><a href="about.html">About</a><a href="index.html#work">Work</a><a href="index.html#pricing">Pricing</a><a href="contact.html">Contact</a>
   </nav>
 </header>
 
@@ -87,15 +110,15 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 <section :data-hero="hero" class="max-w-6xl mx-auto px-4">
   <div class="hero">
     <div class="hero-t">
-      <p class="text-sm text-sub mb-4" x-text="c.eye"></p>
-      <h1 class="hero-h font-medium" x-text="c.h"></h1>
-      <p class="mt-5 text-sub max-w-xl [data-hero=center]:mx-auto leading-relaxed" x-text="c.s"></p>
-      <div class="cta flex flex-wrap gap-3 mt-7">
+      <p data-r style="--d:.05s" class="text-sm text-sub mb-4" x-text="c.eye"></p>
+      <h1 data-r style="--d:.15s" class="hero-h font-medium" x-text="c.h"></h1>
+      <p data-r style="--d:.25s" class="mt-3 text-sub max-w-xl [data-hero=center]:mx-auto leading-relaxed" x-text="c.s"></p>
+      <div data-r style="--d:.35s" class="cta flex flex-wrap gap-3 mt-5">
         <button class="btn btn-p" @click="openQuote('')">Book consultation</button>
         <button class="btn btn-o" @click="studio=true">Explore styles</button>
       </div>
     </div>
-    <div class="slot slot-h" role="img" aria-label="Bright, calm studio interior" :style="bg(img.hero)"></div>
+    <div data-r style="--d:.2s" class="slot slot-h px" role="img" aria-label="Bright, calm studio interior" :style="bg(img.hero)"></div>
   </div>
 </section>
 
@@ -109,9 +132,9 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 </div>
 
 <!-- ===== 5. CORE PILLARS ===== -->
-<section class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-3 gap-4">
+<section class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-4">
   <template x-for="(p,i) in c.pil" :key="p">
-    <article class="on-d bg-deep text-paper rounded-k p-4 flex md:block gap-4 items-center">
+    <article data-r :style="'--d:'+i*.1+'s'" class="on-d bg-deep text-paper rounded-k p-4 flex md:block gap-4 items-center">
       <div class="slot w-24 h-24 md:w-full md:h-40 shrink-0" role="img" :aria-label="p" :style="bg(img.pil[i])"></div>
       <div class="md:mt-4">
         <h3 class="text-2xl" x-text="p"></h3>
@@ -123,59 +146,70 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 </section>
 
 <!-- ===== 6. SERVICES (prices: edit prices array in script) ===== -->
-<section id="services" class="max-w-6xl mx-auto px-4 pb-16">
-  <h2 class="text-3xl sm:text-4xl mb-8">Signature services</h2>
-  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5">
+<section id="services" class="max-w-6xl mx-auto px-4 pb-10">
+  <h2 data-r class="text-3xl sm:text-4xl mb-3">Signature services</h2>
+  <div>
     <template x-for="(s,i) in c.svc" :key="s">
-      <article class="flex flex-col">
-        <div class="slot aspect-[3/4]" role="img" :aria-label="s" :style="bg(img.svc[i])"></div>
-        <h3 class="text-xl mt-3" x-text="s"></h3>
-        <p class="text-sm text-sub mb-3" x-text="'From R'+prices[i].toLocaleString('en-ZA')"></p>
-        <button class="btn btn-o w-full mt-auto" @click="openQuote(s)">Enquire</button>
-      </article>
+      <div data-r :style="'--d:'+i*.08+'s'" class="flex items-center justify-between gap-4 border-t border-soft py-5 sm:py-6 last:border-b">
+        <div><h3 class="text-2xl sm:text-3xl" x-text="s"></h3><p class="text-sm text-sub mt-1" x-text="'From R'+prices[i].toLocaleString('en-ZA')"></p></div>
+        <button class="btn btn-o shrink-0" @click="openQuote(s)">Enquire</button>
+      </div>
     </template>
   </div>
 </section>
 
 <!-- ===== 7. LOCAL PROOF SPLIT (replace slots with real client work) ===== -->
-<section id="work" class="bg-soft py-16">
+<section id="work" class="bg-soft py-12">
   <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-[1fr_1.6fr] gap-10 items-center">
     <div>
-      <h2 class="text-3xl sm:text-4xl">Built for people who work here</h2>
-      <p class="text-sub mt-4 leading-relaxed">We design for Gauteng businesses that win work by word of mouth and WhatsApp. Every site is shaped around how your customers actually get in touch.</p>
+      <h2 data-r class="text-3xl sm:text-4xl">Built for people who work here</h2>
+      <p class="text-sub mt-3 leading-relaxed">We design for Gauteng businesses that win work by word of mouth and WhatsApp. Every site is shaped around how your customers actually get in touch.</p>
+      <p class="text-sm text-sub mt-3">The three phone previews are sample sites made by Kayaframe. They are not real businesses.</p>
       <button class="btn btn-p mt-6" @click="openQuote('')">See what we can build</button>
     </div>
     <div class="grid grid-cols-3 gap-2 sm:gap-4">
       <template x-for="(l,i) in ['Ironside sample','Redline sample','Frostline sample']">
-        <a :href="['https://ironside-panel-paint-sample-site.pages.dev/','https://redline-auto-workshop-sample-site.pages.dev/','https://frostline-sample.pages.dev/'][i]" target="_blank" rel="noopener" class="block"><figure><div class="slot aspect-[3/4]" role="img" :aria-label="l+' on a phone'" :style="bg(img.proof[i])"></div><figcaption class="text-xs sm:text-sm text-sub mt-2" x-text="l+' (open live)'"></figcaption></figure></a>
+        <a :href="['https://ironside-panel-paint-sample-site.pages.dev/','https://redline-auto-workshop-sample-site.pages.dev/','https://frostline-sample.pages.dev/'][i]" target="_blank" rel="noopener" data-r :style="'--d:'+i*.12+'s'" class="block"><figure><div class="slot aspect-[3/4]" role="img" :aria-label="l+' on a phone'" :style="bg(img.proof[i])"></div><figcaption class="text-xs sm:text-sm text-sub mt-2" x-text="l+' (open live)'"></figcaption></figure></a>
       </template>
     </div>
   </div>
 </section>
 
 <!-- ===== 8. FULL-BLEED BRAND STORY ===== -->
-<section id="about" class="relative on-d bg-deep text-paper py-24 sm:py-32 overflow-hidden">
-  <div class="absolute inset-0 opacity-50 slot !rounded-none" aria-hidden="true" :style="bg(img.story)"></div>
-  <div class="relative max-w-3xl mx-auto px-4">
+<section id="about" class="relative on-d bg-deep text-paper py-16 sm:py-20 overflow-hidden">
+  <div class="absolute inset-0 opacity-50 slot px !rounded-none" aria-hidden="true" :style="bg(img.story)"></div>
+  <div data-r class="relative max-w-3xl mx-auto px-4">
     <h2 class="text-3xl sm:text-5xl leading-tight">A website that looks like you and works like a front desk.</h2>
-    <p class="mt-5 opacity-85 leading-relaxed max-w-xl">Replace this story with your own. Tell visitors who you are, why you started, and what a first visit feels like.</p>
-    <button class="btn btn-p mt-7" @click="openQuote('')">Start the conversation</button>
+    <p class="mt-3 opacity-85 leading-relaxed max-w-xl">Kayaframe designs one-page sites for Gauteng businesses that win work on WhatsApp. You get a clear design, a one-tap quote button and a price quoted up front, so customers can reach you in seconds.</p>
+    <button class="btn btn-p mt-5" @click="openQuote('')">Start the conversation</button>
   </div>
 </section>
 
 <!-- ===== 9. TRUST ROW ===== -->
-<section class="max-w-6xl mx-auto px-4 py-14 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-  <template x-for="t in trust" :key="t[0]">
-    <div>
+<section class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+  <template x-for="(t,i) in trust" :key="t[0]"><div data-r :style="'--d:'+i*.08+'s'">
       <svg class="mx-auto mb-3" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" x-html="t[2]"></svg>
       <h3 class="text-lg" x-text="t[0]"></h3><p class="text-sm text-sub mt-1" x-text="t[1]"></p>
     </div>
   </template>
 </section>
 
+<!-- ===== KAYAFRAME PACKAGES (edit prices and inclusions) ===== -->
+<section id="pricing" class="max-w-4xl mx-auto px-4 pb-10">
+  <h2 data-r class="text-3xl sm:text-4xl mb-2">Kayaframe packages</h2>
+  <p class="text-sub mb-5">Fixed prices, quoted in writing. 50% deposit to start, 50% when you approve and go live. No required monthly fees.</p>
+  <div class="grid md:grid-cols-2 gap-4">
+    <article data-r class="border border-ink rounded-k p-6 flex flex-col"><h3 class="text-2xl">One-page site</h3><p class="fd text-4xl mt-1 mb-4">R2,500</p><ul class="text-sm mb-6"><li class="py-1.5 border-t border-mute">Mobile-first custom design in a style you choose</li><li class="py-1.5 border-t border-mute">One-tap WhatsApp quote button, plus call and email buttons</li><li class="py-1.5 border-t border-mute">.co.za domain, DNS and HTTPS</li><li class="py-1.5 border-t border-mute">Google Business Profile link</li><li class="py-1.5 border-t border-mute">First draft in about 24 hours</li><li class="py-1.5 border-t border-mute">Two rounds of revisions</li></ul><button class="btn btn-o mt-auto" @click="openQuote('One-page site (R2,500)')">Enquire</button></article>
+    <article data-r style="--d:.12s" class="on-d bg-deep text-paper rounded-k p-6 flex flex-col"><h3 class="text-2xl">Business site</h3><p class="fd text-4xl mt-1 mb-4">R5,000</p><ul class="text-sm mb-6"><li class="py-1.5 border-t border-mute">Everything in the one-page site</li><li class="py-1.5 border-t border-mute">Up to 4 pages: Home, Services, About, Contact</li><li class="py-1.5 border-t border-mute">Chat-style contact page that opens WhatsApp (optional)</li><li class="py-1.5 border-t border-mute">Gentle scroll motion (optional)</li><li class="py-1.5 border-t border-mute">First draft in about 3 working days</li><li class="py-1.5 border-t border-mute">Two rounds of revisions across the whole site</li></ul><button class="btn btn-p mt-auto" @click="openQuote('Business site, up to 4 pages (R5,000)')">Enquire</button></article>
+  </div>
+  <div class="grid sm:grid-cols-3 gap-5 mt-8">
+    <div data-r class="border-t border-soft pt-3"><h3 class="text-xl mb-2">Add-ons</h3><ul class="text-sm text-sub grid gap-1.5"><li>Extra page: R750</li><li>Care plan: R350 a month. Monthly health check, domain and SSL renewals, up to two small edits, priority WhatsApp support. Cancel with a month’s notice</li><li>Online shop or payments: quoted separately, using a hosted checkout like PayFast or Yoco</li><li>Simple privacy and cookie notice on request (template, not legal advice)</li></ul></div><div data-r class="border-t border-soft pt-3"><h3 class="text-xl mb-2">What we need from you</h3><ul class="text-sm text-sub grid gap-1.5"><li>Your logo, prices and a few lines about your business</li><li>Your own photos. Phone photos are fine. The photos in this demo are AI-generated examples</li><li>Anything customers ask first: hours, areas you serve, contact details</li></ul></div><div data-r class="border-t border-soft pt-3"><h3 class="text-xl mb-2">Good to know</h3><ul class="text-sm text-sub grid gap-1.5"><li>The Style Studio is a showroom tool. Your site gets the one look you choose</li><li>Small edits outside the care plan: flat fee agreed first. Major changes are quoted separately</li><li>Domain renewals at cost. Pay by EFT after a short written quote</li></ul></div>
+  </div>
+</section>
+
 <!-- ===== 10. FAQ (edit questions) ===== -->
-<section id="faq" class="max-w-2xl mx-auto px-4 pb-20">
-  <h2 class="text-3xl sm:text-4xl mb-6">Questions, answered</h2>
+<section id="faq" class="max-w-2xl mx-auto px-4 pb-14">
+  <h2 data-r class="text-3xl sm:text-4xl mb-3">Questions, answered</h2>
   <template x-for="(f,i) in faqs" :key="i">
     <div class="border-t border-soft last:border-b">
       <button class="w-full flex justify-between gap-4 py-4 text-left font-medium" @click="faq=faq===i?-1:i" :aria-expanded="faq===i">
@@ -189,17 +223,17 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 
 <!-- ===== 12. FOOTER ===== -->
 <footer class="bg-deep text-paper on-d">
-  <div class="max-w-6xl mx-auto px-4 py-12 grid sm:grid-cols-3 gap-8 text-sm">
+  <div data-r class="max-w-6xl mx-auto px-4 py-12 grid sm:grid-cols-3 gap-8 text-sm">
     <div><h3 class="text-xl mb-2" x-text="c.name"></h3><p class="opacity-80">Pretoria, Gauteng<br>Online studio, serving all of Gauteng<br>WhatsApp +27 75 296 7074</p></div>
     <div><h3 class="text-xl mb-2">Services</h3><ul class="opacity-80 grid gap-1"><template x-for="s in c.svc"><li x-text="s"></li></template></ul></div>
-    <div><h3 class="text-xl mb-2">Client info</h3><ul class="opacity-80 grid gap-1"><li>Fees quoted up front</li><li>Replies within one business day</li><li>kayaframe.studio@gmail.com</li></ul></div>
+    <div><h3 class="text-xl mb-2">Client info</h3><ul class="opacity-80 grid gap-1"><li><a href="services.html">Services</a>, <a href="about.html">About</a>, <a href="contact.html">Contact</a></li><li>Fees quoted up front</li><li>Replies within one business day</li><li>kayaframe.studio@gmail.com</li></ul></div>
   </div>
-  <p class="border-t border-white/15 text-center text-xs py-4 opacity-70">© 2026 Kayaframe Web Design Studio. Showroom demo; business names are examples.</p>
+  <p class="border-t border-white/15 text-center text-xs py-4 opacity-70">SHOWCASE ONLY: not a real business. © 2026 Kayaframe Web Design Studio.</p>
 </footer>
 
 <!-- ===== STYLE STUDIO (floating pill + drawer) ===== -->
-<div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
-  <section x-show="studio" x-cloak x-transition class="bg-paper text-ink border border-ink rounded-k p-4 w-[calc(100vw-2rem)] sm:w-[23rem] max-h-[68vh] overflow-y-auto shadow-2xl" aria-label="Style Studio">
+<div class="vt-s fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+  <section x-show="studio" x-cloak x-transition @keydown.escape.window="studio=false" class="bg-paper text-ink border border-ink rounded-k p-4 w-[calc(100vw-2rem)] sm:w-[23rem] max-h-[68vh] overflow-y-auto shadow-2xl" aria-label="Style Studio">
     <div class="flex justify-between items-center mb-3"><h2 class="text-xl">Style Studio</h2><button class="text-sm underline" @click="studio=false">Close</button></div>
     <p class="text-xs text-sub mb-1">Presets</p>
     <div class="flex flex-wrap gap-2 mb-4"><template x-for="(p,k) in presets"><button class="chip" :aria-pressed="preset===k&&isPure()" @click="setPreset(k)" x-text="p.n"></button></template></div>
@@ -223,14 +257,14 @@ h1,h2,h3,.fd{font-family:var(--fh)}
 <div x-show="quote" x-cloak class="fixed inset-0 z-50" @keydown.escape.window="quote=false">
   <div class="absolute inset-0 bg-black/50" @click="quote=false"></div>
   <aside x-show="quote" x-transition:enter="transition-transform duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" class="absolute right-0 top-0 h-full w-full max-w-md bg-paper text-ink p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Book a consultation">
-    <div class="flex justify-between items-center mb-5"><h2 class="text-3xl">Book a consultation</h2><button @click="quote=false" class="text-sm underline">Close</button></div>
-    <label class="block text-sm mb-1" for="qn">Your name</label>
-    <input id="qn" x-model="name" class="w-full border border-ink bg-transparent rounded-k p-3 mb-4" placeholder="e.g. Thandi">
-    <label class="block text-sm mb-1" for="qs">Service needed</label>
-    <select id="qs" x-model="svc" class="w-full border border-ink bg-paper rounded-k p-3 mb-4"><option value="">Not sure yet</option><template x-for="s in c.svc"><option x-text="s"></option></template></select>
+    <div class="flex justify-between items-center mb-5"><h2 class="text-3xl">Let's have a chat</h2><button @click="quote=false" class="text-sm underline">Close</button></div>
+    <label class="block text-sm mb-1" for="qn">What should we call you?</label>
+    <input id="qn" x-model="name" class="w-full border border-ink bg-transparent rounded-k p-3 mb-4" placeholder="Your first name">
+    <p class="text-sm mb-2">What are you after?</p>
+    <div class="flex flex-wrap gap-2 mb-5"><template x-for="o in [...c.svc,'One-page site (R2,500)','Business site, up to 4 pages (R5,000)','Not sure yet']"><button type="button" class="chip" :aria-pressed="svc===o" @click="svc=o" x-text="o"></button></template></div>
     <p class="text-sm text-sub mb-1">Your chosen style</p>
     <p class="border border-soft bg-soft rounded-k p-3 text-sm mb-5" x-text="combo()"></p>
-    <a class="btn btn-p w-full" target="_blank" rel="noopener" :href="wa('Hi Kayaframe, I\'m '+(name||'a new client')+'. I\'d like to book a consultation'+(svc?' about '+svc:'')+'. Style: '+combo()+'.')" @click="quote=false">Continue on WhatsApp</a>
+    <a class="btn btn-p w-full" target="_blank" rel="noopener" :href="wa('Hi Kayaframe, I\'m '+(name||'a new client')+'. I\'d like to book a consultation'+(svc&&svc!=='Not sure yet'?' about '+svc:'')+'. Style: '+combo()+'.')" @click="quote=false">Continue on WhatsApp</a>
     <p class="text-xs text-sub mt-3">This opens WhatsApp with your message ready. Nothing is stored on this page.</p>
   </aside>
 </div>
@@ -258,10 +292,11 @@ function studio(){
   img:{hero:'photos/hero.jpg',pil:['photos/pillar-1.jpg','photos/pillar-2.jpg','photos/pillar-3.jpg'],svc:['photos/service-1.jpg','photos/service-2.jpg','photos/service-3.jpg','photos/service-4.jpg'],story:'photos/story.jpg',proof:['photos/proof-1.jpg','photos/proof-2.jpg','photos/proof-3.jpg']},
   bg(u){return 'background-image:url('+u+');background-size:cover;background-position:center'},
   preset:'atelier',palette:'atelier',font:'cormorant',r:0,hero:'center',
-  studio:false,quote:false,menu:false,faq:-1,name:'',svc:'',
+  loaded:{},studio:false,quote:false,msg:'',menu:false,faq:-1,name:'',svc:'',
   get c(){return this.presets[this.preset]},
-  init(){this.apply();['palette','font','r'].forEach(k=>this.$watch(k,()=>this.apply()))},
-  apply(){const d=document.documentElement;d.dataset.palette=this.palette;d.dataset.font=this.font;d.style.setProperty('--r',this.r+'px')},
+  init(){try{const s=JSON.parse(localStorage.getItem('kf-look')||'null');if(s&&this.presets[s.preset]&&this.presets[s.palette]&&this.fonts[s.font]){Object.assign(this,{preset:s.preset,palette:s.palette,font:s.font,r:+s.r||0,hero:s.hero||'center'})}}catch(e){}this.apply();['palette','font','r','hero','preset'].forEach(k=>this.$watch(k,()=>this.apply()))},
+  loadFont(f){const q={cormorant:'Cormorant+Garamond:wght@400;500;600',playfair:'Playfair+Display:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600',grotesk:'Space+Grotesk:wght@400;500;600',dm:'DM+Sans:wght@400;500;600',lora:'Lora:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600',outfit:'Outfit:wght@400;500;600'}[f];if(!q||this.loaded[f])return;this.loaded[f]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+q+'&display=swap';document.head.appendChild(l)},
+  apply(){const d=document.documentElement;d.dataset.palette=this.palette;d.dataset.font=this.font;this.loadFont(this.font);d.style.setProperty('--r',this.r+'px');try{localStorage.setItem('kf-look',JSON.stringify({preset:this.preset,palette:this.palette,font:this.font,r:this.r,hero:this.hero}))}catch(e){}},
   setPreset(k){const p=this.presets[k];this.preset=k;this.palette=p.p;this.font=p.f;this.r=p.r},
   isPure(){const p=this.presets[this.preset];return p.p===this.palette&&p.f===this.font&&p.r===this.r},
   groupOf(f){return{cormorant:'serif',playfair:'serif',lora:'serif',grotesk:'grotesk',outfit:'grotesk',dm:'minimal'}[f]},
@@ -273,6 +308,16 @@ function studio(){
   openQuote(s){this.svc=s;this.quote=true;this.studio=false},
   wa(m){return 'https://wa.me/'+this.WA+'?text='+encodeURIComponent(m)}
  }}
+</script>
+<script>
+/* ===== SCROLL MOTION (reveals, parallax, header shadow; off for reduced-motion) ===== */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.documentElement.classList.add('js');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+function scan(){document.querySelectorAll('[data-r]:not(.seen)').forEach(function(el){el.classList.add('seen');io.observe(el)})}
+scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+var t=false,hd=document.querySelector('header');
+function f(){t=false;var h=innerHeight;if(hd)hd.classList.toggle('sc',scrollY>8);document.querySelectorAll('.px').forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>h)return;el.style.setProperty('--py',(50+((r.top+r.height/2)/h-.5)*40)+'%')})}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f()})();
 </script>
 </body>
 </html>
